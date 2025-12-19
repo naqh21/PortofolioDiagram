@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revaldi Revikansyah- Portfolio Slides</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --primary: #1a252f;
+            --accent: #2980b9;
+            --highlight: #e74c3c;
+            --bg-sidebar: #f4f6f7;
+            --bg-main: #ffffff;
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            background-color: var(--bg-main);
+        }
+
+        /* Slide Structure */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease-in-out;
+            display: flex; /* Flexbox for split layout */
+            background: white;
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: all;
+            z-index: 10;
+        }
+
+        /* Intro Slide Special Layout */
+        .slide.intro-slide {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        }
+
+        /* LEFT SIDEBAR (Text) */
+        .sidebar {
+            width: 30%;
+            height: 100%;
+            background-color: var(--bg-sidebar);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid #e0e0e0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .sidebar h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin: 0 0 5px 0;
+            line-height: 1.2;
+        }
+        
+        /* New Project Name Style */
+        .project-name {
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .sidebar h2 {
+            font-size: 1rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 0 0 15px 0;
+            font-weight: 600;
+        }
+
+        .logic-block {
+            background: white;
+            padding: 20px;
+            border-left: 4px solid var(--accent);
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* RIGHT PANEL (Diagram) */
+        .visual-panel {
+            width: 70%;
+            height: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff;
+            position: relative;
+        }
+
+        /* Diagram Container - Updated for better scrolling/viewing */
+        .diagram-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: auto; /* Changed from hidden to auto to prevent cutting off */
+            padding: 10px;
+        }
+        
+        .mermaid {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Navigation */
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            right: 40px;
+            z-index: 100;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Intro Styles */
+        .intro-name { font-size: 3.5rem; color: var(--primary); margin-bottom: 10px; }
+        .intro-role { font-size: 1.5rem; color: var(--text-muted); margin-bottom: 40px; }
+        .tag-container { display: flex; gap: 10px; margin-top: 20px; }
+        .tag { background: white; padding: 8px 16px; border: 1px solid #ccc; border-radius: 20px; font-weight: 500; color: var(--primary); }
+
+    </style>
+</head>
+<body>
+
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="prevSlide()" title="Previous">&#8592;</button>
+        <button class="nav-btn" onclick="nextSlide()" title="Next">&#8594;</button>
+    </div>
+
+    <div class="slide intro-slide active" id="slide-1">
+        <div class="intro-name">Revaldi Suma Revikansyah</div>
+        <div class="intro-role">Supply Chain Analyst | AI-Enabled Decision Optimization</div>
+        <div class="logic-block" style="max-width: 600px; text-align: left;">
+            <p><strong>Architecture Portfolio:</strong><br>
+            These diagrams visualize the logic, data pipelines, and structural workarounds designed to solve complex SCM problems using Python, VBA, and Web Tech.</p>
+        </div>
+        <div class="tag-container">
+            <span class="tag">Python Scrapers</span>
+            <span class="tag">VBA Automation</span>
+            <span class="tag">Logistics Network Opt.</span>
+            <span class="tag">VPS Deployment</span>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-2">
+        <div class="sidebar">
+            <h1>Logistics Analysis</h1>
+            <div class="project-name">Logistics Performance Analysis & Route Optimization</div>
+            <h2>Process Digitization Logic</h2>
+            <div class="logic-block">
+                <strong>The Logic:</strong><br>
+                Data fusion revealed the bottleneck wasn't the warehouse (Storeman) but the <strong>Delivery Job</strong>—specifically drivers signing individual documents.<br><br>
+                <strong>Solution:</strong> A <strong>Digital Manifest</strong> system replaces individual signing with a single bulk-sign process. I also proposed a dynamic scheduler to improve future warehouse turnover rates.
+            </div>
+        </div>
+        <div class="visual-panel">
+            <div class="diagram-wrapper">
+                <div class="mermaid">
+                    graph LR
+                        subgraph Sources
+                        A["Time Motion Study"]
+                        B["GPS Telematics"]
+                        C["SAP Reservation Data"]
+                        end
+
+                        subgraph Processing
+                        D{"Data Fusion Engine"}
+                        A --> D
+                        B --> D
+                        C --> D
+                        E["Segment Isolation:<br/>1. Storeman (Prep)<br/>2. Loading<br/>3. Delivery (Sign/Admin)"]
+                        D --> E
+                        end
+
+                        subgraph Output
+                        F{"Bottleneck ID"}
+                        E --> F
+                        F -- High Duration --> G["Delivery Job (Driver Signing)"]
+                        F -- Low Duration --> H["Storeman / Warehouse"]
+                        end
+
+                        subgraph Fix
+                        G --> I["Digitize: Single Manifest Sign"]
+                        H --> J["Dynamic Scheduler (Turnover Boost)"]
+                        end
+
+                        style G fill:#ffcccc,stroke:#e74c3c,stroke-width:2px
+                        style I fill:#d5f5e3,stroke:#27ae60,stroke-width:2px
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-3">
+        <div class="sidebar">
+            <h1>Automated Price Scraper</h1>
+            <div class="project-name">Automated Market Intelligence System</div>
+            <h2>Nexus Architecture</h2>
+            <div class="logic-block">
+                <strong>The Logic:</strong><br>
+                To bypass IT restrictions and messy data, I used a VPS tunnel for the backend.<br><br>
+                <strong>Gemini API</strong> serves as the intelligence layer: it translates technical SAP descriptions, analyzes the entire web page context, and performs currency conversion to ensure accurate, apples-to-apples price comparison.
+            </div>
+        </div>
+        <div class="visual-panel">
+            <div class="diagram-wrapper">
+                <div class="mermaid">
+                    sequenceDiagram
+                        participant User as Stakeholder (Laptop)
+                        participant Web as Web Frontend
+                        participant VPS as Private VPS (Backend)
+                        participant AI as Gemini API
+                        participant Dist as Distributor Site
+
+                        Note over User, Web: No Install Allowed
+                        User->>Web: Input: "TEE PIPE 1-1/2IN"
+                        Web->>VPS: Send Request (Tunnel)
+                        
+                        VPS->>AI: "Analyze Page & Specs"
+                        AI-->>VPS: "Pipe Tee, 1.5 inch, USD to IDR"
+                        
+                        VPS->>Dist: Selenium Search
+                        Dist-->>VPS: Return Price & Lead Time
+                        
+                        VPS-->>Web: Clean Data Table
+                        Web-->>User: View Market Intel
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-4">
+        <div class="sidebar">
+            <h1>Vendor Comm. Automation</h1>
+            <div class="project-name">Vendor Communication Automation (VBA)</div>
+            <h2>Flexibility & Efficiency</h2>
+            <div class="logic-block">
+                <strong>The Logic:</strong><br>
+                The core focus was flexibility. The script uses <strong>Dynamic Range Reading</strong> to locate headers regardless of column changes.<br><br>
+                The UI is "smart"—dropdowns adapt to current PO lists and hide vendors who have already been processed, ensuring effectiveness and preventing duplicate work.
+            </div>
+        </div>
+        <div class="visual-panel">
+            <div class="diagram-wrapper">
+                <div class="mermaid">
+                    flowchart TD
+                        Start(["Start Macro"]) --> Map["Dynamic Header Mapping"]
+                        Map --> Loop{"Iterate Rows"}
+                        
+                        Loop -- Next --> Check{"Status == Processed?"}
+                        
+                        Check -- YES --> Skip["Skip Row"] --> Loop
+                        Check -- NO --> Build["Generate HTML Table"]
+                        
+                        Build --> Mail["Create Outlook Draft"]
+                        Mail --> Flag["Mark Status = Processed"]
+                        Flag --> Loop
+                        
+                        Loop -- Done --> End(["End Process"])
+                        
+                        style Check fill:#fcf3cf,stroke:#f1c40f
+                        style Flag fill:#d5f5e3,stroke:#27ae60
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-5">
+        <div class="sidebar">
+            <h1>Network Optimization</h1>
+            <div class="project-name">Supply Chain Network Optimization</div>
+            <h2>Semi-Auto Logic Sieve</h2>
+            <div class="logic-block">
+                <strong>The Logic:</strong><br>
+                I built a <strong>Semi-Auto Tool</strong> to transform raw, complex data into ready-to-use information.<br><br>
+                The tool pre-processes critical constraints (Connectivity, Carrier Rules, Capacity, Time Windows) before passing them through a "Logic Sieve" to find the optimal route.
+            </div>
+        </div>
+        <div class="visual-panel">
+            <div class="diagram-wrapper">
+                <div class="mermaid">
+                    graph LR
+                        Raw["Raw Dataset"] --> SemiAuto["Semi-Auto Tool:<br/>Pre-process Connectivity,<br/>Carrier, Capacity &<br/>Arrival Windows"]
+                        SemiAuto --> Gate1{"Gate 1:<br/>Connectivity"}
+                        
+                        Gate1 -- Valid --> Gate2{"Gate 2:<br/>Carrier Rules"}
+                        Gate1 -- No Link --> Drop1["Flag:<br/>Unservable"]
+                        
+                        Gate2 -- Valid --> Gate3{"Gate 3:<br/>Plant Capacity"}
+                        Gate2 -- Invalid --> Drop2["Re-route:<br/>Backup"]
+                        
+                        Gate3 -- Space Open --> Assign["Assign &<br/>Deduct Cap."]
+                        Gate3 -- Full --> Drop2
+                        
+                        Assign --> Save["Calc Savings"]
+                        Drop2 --> Gate1
+                        
+                        style SemiAuto fill:#d6eaf8,stroke:#3498db,stroke-width:2px
+                        style Assign fill:#27ae60,stroke:#2ecc71,color:white
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-6">
+        <div class="sidebar">
+            <h1>Material Master Prototype</h1>
+            <div class="project-name">Material Master UX/UI Improvement</div>
+            <h2>Performance Stress Test</h2>
+            <div class="logic-block">
+                <strong>The Logic:</strong><br>
+                To simulate a "hardload" situation, I intentionally fetched images from external URLs rather than local storage.<br><br>
+                This demonstrated that even with the latency of internet requests, the <strong>Asynchronous</strong> architecture could render the UI quickly, proving the system's robustness to stakeholders.
+            </div>
+        </div>
+        <div class="visual-panel">
+            <div class="diagram-wrapper">
+                <div class="mermaid">
+                    graph LR
+                        subgraph User_Flow
+                        UI["Web Interface"]
+                        User["Stakeholder"]
+                        User -->|Scrolls| UI
+                        end
+                        
+                        subgraph Engine
+                        JS["Async Fetcher (JS)"]
+                        DB[("80k Dummy DB")]
+                        Img["External URL Image"]
+                        end
+                        
+                        UI -->|Trigger| JS
+                        JS -->|Req Batch| DB
+                        JS -->|High Latency Req| Img
+                        
+                        DB -->|Data| JS
+                        Img -->|Return Image| JS
+                        
+                        JS -->|Update DOM| UI
+                        
+                        style JS fill:#d6eaf8,stroke:#3498db,stroke-width:2px
+                        style Img fill:#fdedec,stroke:#e74c3c,stroke-dasharray: 5 5
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 6;
+
+        mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#ecf0f1',
+                lineColor: '#2c3e50',
+                fontSize: '16px'
+            },
+            flowchart: { curve: 'basis' }
+        });
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            
+            if (n > totalSlides) currentSlide = 1;
+            if (n < 1) currentSlide = totalSlides;
+            
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "ArrowRight") {
+                nextSlide();
+            } else if (event.key === "ArrowLeft") {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>
