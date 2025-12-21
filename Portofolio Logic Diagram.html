@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Revaldi Revikansyah- Portfolio Slides</title>
+    <title>Revaldi Revikansyah - Portfolio Slides</title>
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
     <style>
         :root {
@@ -121,14 +121,14 @@
             position: relative;
         }
 
-        /* Diagram Container - Updated for better scrolling/viewing */
+        /* Diagram Container */
         .diagram-wrapper {
             width: 100%;
             height: 100%;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: auto; /* Changed from hidden to auto to prevent cutting off */
+            overflow: auto; /* Safety net for large diagrams */
             padding: 10px;
         }
         
@@ -175,6 +175,26 @@
         .tag-container { display: flex; gap: 10px; margin-top: 20px; }
         .tag { background: white; padding: 8px 16px; border: 1px solid #ccc; border-radius: 20px; font-weight: 500; color: var(--primary); }
 
+        /* Portfolio Link Style */
+        .portfolio-link {
+            margin-top: 30px;
+            font-size: 1.1rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 25px;
+            border: 2px solid var(--accent);
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-link:hover {
+            background-color: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(41, 128, 185, 0.3);
+        }
+
     </style>
 </head>
 <body>
@@ -197,6 +217,8 @@
             <span class="tag">Logistics Network Opt.</span>
             <span class="tag">VPS Deployment</span>
         </div>
+        
+        <a href="https://drive.google.com/file/d/1wTjUfH73ZEDiiJG-o5Wj5JB2Jthz0GTf/view?usp=sharing" class="portfolio-link" target="_blank">Project Portofolio</a>
     </div>
 
     <div class="slide" id="slide-2">
@@ -300,17 +322,17 @@
         <div class="visual-panel">
             <div class="diagram-wrapper">
                 <div class="mermaid">
-                    flowchart TD
+                    flowchart LR
                         Start(["Start Macro"]) --> Map["Dynamic Header Mapping"]
                         Map --> Loop{"Iterate Rows"}
                         
-                        Loop -- Next --> Check{"Status == Processed?"}
+                        Loop -- Next --> Check{"Status ==<br/>Processed?"}
                         
                         Check -- YES --> Skip["Skip Row"] --> Loop
-                        Check -- NO --> Build["Generate HTML Table"]
+                        Check -- NO --> Build["Generate<br/>HTML Table"]
                         
-                        Build --> Mail["Create Outlook Draft"]
-                        Mail --> Flag["Mark Status = Processed"]
+                        Build --> Mail["Create<br/>Outlook Draft"]
+                        Mail --> Flag["Mark Status<br/>= Processed"]
                         Flag --> Loop
                         
                         Loop -- Done --> End(["End Process"])
