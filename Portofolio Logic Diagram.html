@@ -424,9 +424,46 @@
         </div>
     </div>
 
+    <div class="slide" id="slide-7">
+        <div class="sidebar">
+            <h1>VHS Delivery Tracking</h1>
+            <div class="project-name">Real-Time Logistics Monitoring</div>
+            <h2>Live Status Architecture</h2>
+            <div class="logic-block">
+                <strong>The Logic:</strong><br>
+                This system closes the visibility gap between the warehouse and the delivery point.<br><br>
+                The <strong>Mobile App</strong> pushes live telemetry to a centralized API. A <strong>WebSocket</strong> connection ensures the Admin Dashboard updates instantly (Control Tower view) without requiring a page refresh.
+            </div>
+        </div>
+        <div class="visual-panel">
+            <div class="diagram-wrapper">
+                <div class="mermaid">
+                    sequenceDiagram
+                        participant Driver as Driver App
+                        participant API as Central API
+                        participant DB as Database
+                        participant Admin as Admin Dashboard
+
+                        Note over Driver, Admin: Job Start & Transit
+                        Driver->>API: Status: "In Transit"
+                        Driver->>API: POST /location (GPS Lat/Long)
+                        API->>DB: Store Telemetry
+                        API->>Admin: WebSocket Push (Update Map)
+                        
+                        Note over Driver, Admin: Arrival & POD
+                        Driver->>API: Status: "Arrived"
+                        Driver->>API: Upload E-Signature/Photo
+                        API->>DB: Save POD Data
+                        API-->>Admin: Alert "Job Complete"
+                        API->>API: Generate Digital Receipt
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         let currentSlide = 1;
-        const totalSlides = 6;
+        const totalSlides = 7; // Updated to 7
 
         mermaid.initialize({ 
             startOnLoad: true, 
